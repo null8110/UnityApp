@@ -1,0 +1,25 @@
+name: Build Unity APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          unityVersion: 2022.3.45f1
+          targetPlatform: Android
+          buildMethod: BuildScript.BuildAndroid
+      - name: Comprobar libil2cpp.so
+        run: |
+          APK=$(find . -name "*.apk" | head -1)
+          echo "$APK"
+          unzip -l "$APK" | grep -E "libil2cpp.so"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: "**/*.apk"
