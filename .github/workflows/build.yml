@@ -18,7 +18,7 @@ jobs:
         run: |
           APK=$(find . -name "*.apk" | head -1)
           echo "$APK"
-          unzip -l "$APK" | grep -E "libil2cpp.so"
+          unzip -l "$APK" | grep -E "lib/arm64-v8a/(libmain|libunity|libil2cpp).so"
       - uses: actions/upload-artifact@v4
         with:
           name: apk
